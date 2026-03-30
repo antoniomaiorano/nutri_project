@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}{% load static %}
+<div style="text-align: center; padding: 5px;">
+<img src="{% static 'images/Cosimo.jpeg' %}" class="foto-profilo" alt="Foto profilo">
+</div>
+<h1>Benvenuto/a nel mio Studio</h1>
+<section>
+  <h2> Chi sono</h2>
+  <p>Sono il Dott.Cosimo Maiorano, biologo nutrizionista.</p>
+  <p>Il mio approccio è personalizzato: ogni piano alimentare nasce da un
+     colloquio approfondito e tiene conto delle esigenze di ogni paziente.</p>
+</section>
+{% if not user.is_authenticated %}
+  <section>
+    <p>Sei già mio paziente?
+       <a href="{% url 'login' %}">Accedi al tuo profilo</a>
+       oppure <a href="{% url 'register' %}">registrati</a>.</p>
+  </section>
+{% endif %}
+{% endblock %}

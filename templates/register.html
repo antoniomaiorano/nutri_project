@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<h1>Registrazione</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div style="color: #721c24; background-color: #f8d7da;
+                border: 1px solid #f5c6cb; padding: 15px;
+                border-radius: 5px; margin-bottom: 20px;">
+      <strong>Attenzione:</strong>
+      {% for errore in form.non_field_errors %}
+        <p style="margin: 5px 0 0 0;">{{ errore }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <p>
+    <label for="id_nome">Nome:</label><br>
+    {{ form.nome }}
+    {% if form.nome.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        {{ form.nome.errors|join:", " }}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_cognome">Cognome:</label><br>
+    {{ form.cognome }}
+    {% if form.cognome.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        {{ form.cognome.errors|join:", " }}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_email">Email:</label><br>
+    {{ form.email }}
+    {% if form.email.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        {{ form.email.errors|join:", " }}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_data_nascita">Data di nascita:</label><br>
+    {{ form.data_nascita }}
+    {% if form.data_nascita.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        {{ form.data_nascita.errors|join:", " }}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_password1">Password:</label><br>
+    {{ form.password1 }}
+    <br><small style="color: #666;">Minimo 8 caratteri.</small>
+    {% if form.password1.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        {{ form.password1.errors|join:", " }}
+      </span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_password2">Conferma Password:</label><br>
+    {{ form.password2 }}
+    {% if form.password2.errors %}
+      <br><span style="color: #dc3545; font-size: 14px;">
+        Le password non corrispondono.
+      </span>
+    {% endif %}
+  </p>
+
+  <button type="submit" style="margin-top: 10px;">Crea Account</button>
+</form>
+
+<p style="margin-top: 25px;">
+  Hai già un account? <a href="{% url 'login' %}">Accedi qui</a>
+</p>
+
+{% endblock %}

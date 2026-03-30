@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dott. Maiorano Cosimo</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">Home</a> |
+    {% if user.is_authenticated %}
+      <a href="{% url 'profilo' %}">Profilo</a> |
+      <a href="{% url 'annotazioni' %}">Note</a> |
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" style="background:none; border:none; cursor:pointer; text-decoration:underline;">Logout</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a> |
+      <a href="{% url 'register' %}">Registrati</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <div style="text-align: center; margin-bottom: -25px; position: relative; z-index: 10;">
+      <a href="{% url 'contatti' %}" style="
+          background-color: #28a745; 
+          color: white; 
+          padding: 15px 30px; 
+          text-decoration: none; 
+          border-radius: 50px; 
+          font-weight: bold;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+          display: inline-block;
+          transition: transform 0.3s;
+      ">
+          📩 CONTATTAMI
+      </a>
+  </div>
+
+  <footer style="background-color: #2c3e50; color: white; padding: 40px 10px 10px 10px; margin-top: 0;">
+    <div style="display: flex; justify-content: center; max-width: 1200px; margin: 0 auto;">
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: #28a745; margin-bottom: 10px;">Dott. Cosimo Maiorano</h2>
+            <p style="font-size: 0.9em; line-height: 1.6;">
+                Biologo Nutrizionista | P.IVA: 12345678901 | Iscrizione Ordine: AA_000000<br>
+                📍 Via Roma 10, Città (Prov) | 📞 +39 012 3456789 | 📧 info@studionutrizione.it
+            </p>
+        </div>
+
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #444; margin: 20px 0;">
+
+    <div style="text-align: center; font-size: 0.8em; color: #bdc3c7;">
+        <p>© 2026 Tutti i diritti riservati - Dott. Cosimo Maiorano</p>
+        <p>Progettato e sviluppato da Antonio Maiorano</p>
+    </div>
+</footer>
+</body>
+</html>

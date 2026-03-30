@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Controlla la tua email!</h1>
+<p>Abbiamo inviato un link di conferma al tuo indirizzo email.</p>
+<p>Clicca il link nell'email per attivare il tuo account.</p>
+<p>Non hai ricevuto nulla? Controlla la cartella spam.</p>
+<a href="{% url 'home' %}" class="btn">Torna alla home</a>
+{% endblock %}

@@ -1,0 +1,181 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f9f9f4; color: #333; }
+
+nav { background: #1A6B3A; padding: 14px 24px;margin-bottom: 0; }
+nav a, nav button { color: #fff; text-decoration: none; margin-right: 14px; font-size: 16px; }
+nav a:hover { text-decoration: underline; }
+
+main { max-width: 860px; margin: 20px auto; padding: 0 ; }
+h1 { color: #1A6B3A; margin-bottom: 10px; }
+h2 { color: #2e5e2e; margin: 14px 0 10px; }
+
+form p { margin-bottom: 12px; }
+input, textarea, select {
+    width: 100%; padding: 8px 12px; border: 1px solid #ccc;
+    border-radius: 6px; font-size: 14px; margin-top: 4px;
+}
+input:focus, textarea:focus { outline: none; border-color: #1A6B3A; }
+button[type="submit"], .btn {
+    background: #1A6B3A; color: #fff; padding: 10px 24px;
+    border: none; border-radius: 6px; cursor: pointer;
+    font-size: 15px; display: inline-block;
+    text-decoration: none; margin-top: 8px;
+}
+button[type="submit"]:hover, .btn:hover { background: #145530; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th { background: #1A6B3A; color: #fff; padding: 10px; text-align: left; }
+td { padding: 10px; border-bottom: 1px solid #ddd; }
+tr:hover { background: #f0faf3; }
+
+footer { text-align: center; padding: 20px; margin-top: 60px;
+         color: #888; font-size: 13px; border-top: 1px solid #ddd; }
+
+/* --- SEZIONE PIANI ALIMENTARI --- */
+
+.piani-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.piano-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.piano-header {
+    border-bottom: 2px solid #28a745; /* Verde medico */
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.piano-header h2 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.piano-date {
+    color: #7f8c8d;
+    font-size: 0.85em;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.piano-corpo {
+    white-space: pre-wrap; /* Mantiene gli "a capo" del database */
+    line-height: 1.8;
+    color: #444;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 1.05rem;
+}
+
+.btn-stampa {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-stampa:hover {
+    background-color: #1a252f;
+    transform: translateY(-1px);
+}
+
+/* --- OTTIMIZZAZIONE PER LA STAMPA --- */
+/* Quando l'utente preme CTRL+P o usa il tasto stampa, 
+   nascondiamo tutto ciò che spreca inchiostro o non serve su carta */
+@media print {
+    .navbar, .btn-stampa, .nav-links, footer, .messages {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+
+    .piani-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .piano-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .piano-corpo {
+        background: white;
+        padding: 0;
+    }
+}
+
+/* --- REGOLE PER IL MOBILE --- */
+
+@media (max-width: 768px) {
+    /* Il contenitore occupa quasi tutto lo schermo senza margini eccessivi */
+    .piani-container, .container {
+        width: 95%;
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    /* Le scritte diventano un po' più piccole per non andare a capo male */
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+
+    /* La card della dieta rimuove ombre pesanti e riduce il padding */
+    .piano-card {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    /* Fondamentale: Il testo della dieta deve essere ben leggibile */
+    .piano-corpo {
+        font-size: 0.95rem;
+        padding: 10px;
+        line-height: 1.5;
+    }
+
+    /* I pulsanti diventano più grandi per essere cliccati facilmente con il pollice */
+    .btn-stampa, button, .btn-link {
+        width: 100%; /* Occupa tutta la larghezza */
+        padding: 15px;
+        font-size: 1rem;
+        display: block;
+        text-align: center;
+    }
+
+    /* Se hai una tabella dei progressi, la rendiamo scorrevole */
+    .tabella-scroll {
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+.foto-profilo {
+    width: 60%;  
+    max-width: 60%;
+    height: 300px; 
+    object-fit: cover; 
+    /*border-radius: 50%;*/
+    border:none; 
+    display: block;
+    margin: 5px auto; 
+}

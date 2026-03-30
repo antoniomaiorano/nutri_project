@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Il tuo profilo</h1>
+<div style="font-size: 25px;">Benvenuto,<span style="font-size: 20px;"><strong>{{ user.username }}!</strong></span></div>
+
+<section class="dati-personali">
+  <h2>I tuoi dati</h2>
+  <form method="post">
+    {% csrf_token %}
+    <p>
+    <label for="id_altezza">Altezza (cm):</label><br>
+    {{ form.altezza }}
+    {% if form.altezza.errors %}
+      <span style="color: red;">{{ form.altezza.errors }}</span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_peso_inizio">Peso inizio (kg):</label><br>
+    {{ form.peso_inizio }}
+    {% if form.peso_inizio.errors %}
+      <span style="color: red;">{{ form.peso_inizio.errors }}</span>
+    {% endif %}
+  </p>
+
+  <p>
+    <label for="id_obiettivo">Il tuo obiettivo:</label><br>
+    {{ form.obiettivo }}
+    {% if form.obiettivo.errors %}
+      <span style="color: red;">{{ form.obiettivo.errors }}</span>
+    {% endif %}
+  </p>
+
+  <button type="submit" class="btn-salva">Salva modifiche</button>
+  </form>
+</section>
+
+<hr>
+
+<section class="piani-alimentari">
+  <h2>I tuoi piani alimentari</h2>
+  <ul>
+    {% for piano in piani %}
+      <li style="margin-bottom: 15px;">
+        <strong>{{ piano.titolo }}</strong> 
+        <span style="color: #666;">
+          — dal {{ piano.data_inizio|date:"d/m/Y" }}
+          {% if piano.data_fine %} al {{ piano.data_fine|date:"d/m/Y" }} {% endif %}
+        </span>
+        <br>
+        <a href="{% url 'piani_alimentari' %}" style="color: #28a745; font-weight: bold; text-decoration: underline;">
+          👉 Clicca qui per leggere e stampare il piano completo
+        </a>
+      </li>
+    {% empty %}
+      <li>Nessun piano alimentare assegnato al momento.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<hr>
+
+<nav class="link-utili">
+  <p>
+    <a href="{% url 'progressi' %}">Vedi i tuoi progressi</a>
+  </p>
+</nav>
+
+{% endblock %}

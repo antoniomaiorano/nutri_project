@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Le tue note</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Aggiungi nota</button>
+</form>
+<h2>Note salvate</h2>
+<ul>
+  {% for nota in annotazioni %}
+    <li>
+      <strong>{{ nota.creata_il|date:"d/m/Y H:i" }}</strong>
+      — {{ nota.testo }}
+      <a href="{% url 'elimina_annotazione' nota.id %}">Elimina</a>
+    </li>
+  {% empty %}
+    <li>Nessuna nota salvata.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

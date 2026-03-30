@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/piani.css' %}">
+
+<div class="piani-container">
+    <div class="nav-links">
+        <a href="{% url 'profilo' %}">&larr; Torna al Profilo</a>
+    </div>
+
+    <h1>I Tuoi Piani Alimentari</h1>
+
+    {% if piani %}
+        {% for piano in piani %}
+            <article class="piano-card">
+                <header class="piano-header">
+                    <h2>{{ piano.titolo }}</h2>
+                    <div class="piano-date">
+                        Validità: {{ piano.data_inizio|date:"d/m/Y" }} 
+                        {% if piano.data_fine %} - {{ piano.data_fine|date:"d/m/Y" }}{% endif %}
+                    </div>
+                </header>
+
+                <div class="piano-corpo">
+                    {{ piano.descrizione|linebreaks }}
+                </div>
+
+                <footer style="margin-top: 20px; text-align: right;">
+                    <button onclick="window.print()" class="btn-stampa">🖨️ Stampa Dieta</button>
+                </footer>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>Nessun piano alimentare disponibile.</p>
+    {% endif %}
+</div>
+{% endblock %}

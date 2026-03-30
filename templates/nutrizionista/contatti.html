@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Contatti e Appuntamenti</h1>
+<p>Compila il modulo per richiedere un appuntamento.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Invia richiesta</button>
+</form>
+{% endblock %}
